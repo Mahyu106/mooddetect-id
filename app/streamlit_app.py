@@ -60,24 +60,15 @@ if st.button("Deteksi emosi", disabled=not setuju):
         hasil = prediksi_emosi(teks)
         if hasil["label"] is None:
             st.warning("Teks tidak bisa diproses. Coba ketik kalimat lain.")
-        elif hasil["tidak_yakin"]:
-            st.subheader("Tidak yakin")
-            st.write(
-                "Model kurang yakin dengan emosi dalam teks ini. Bisa jadi teksnya netral, "
-                "campuran, atau terlalu ambigu."
-            )
-            tebakan = NAMA_EMOSI[hasil["label"]]
-            st.caption(
-                f"Tebakan terdekat (hanya petunjuk, jangan dijadikan patokan): "
-                f"{tebakan}, confidence {hasil['confidence'] * 100:.0f}%."
-            )
         else:
+            # Selalu tampilkan emosi dengan probabilitas tertinggi
             st.subheader(f"Emosi terdeteksi: {NAMA_EMOSI[hasil['label']]}")
             st.write(f"Confidence: {hasil['confidence'] * 100:.0f}%")
             st.caption(
                 "Confidence model cenderung terlalu percaya diri; angka tinggi "
                 "tidak menjamin hasilnya benar."
             )
+        # Grafik probabilitas semua emosi tetap tersedia
         with st.expander("Lihat probabilitas semua emosi"):
             st.bar_chart({NAMA_EMOSI[k]: v for k, v in hasil["probabilitas"].items()})
 
